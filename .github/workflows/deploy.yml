@@ -26,7 +26,10 @@ jobs:
 
     - name: Deploy to GKE
       run: |
-        gcloud container clusters get-credentials $GKE_CLUSTER --zone $GKE_ZONE --project final-challenge-516407        
+        gcloud container clusters get-credentials $GKE_CLUSTER --zone $GKE_ZONE --project final-challenge-516407
+        
+        unset CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE
+        
         kubectl apply -f k8s/app-config.yml
         kubectl apply -f k8s/frontend-pvc.yml
         kubectl apply -f k8s/frontend-deployment-pvc.yml
